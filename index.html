@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Любовь моя ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #ffecec, #fff5f5, #ffebeb); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem 1rem; overflow-x: hidden; }
+    #hearts-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart { position: absolute; opacity: 0; animation: floatUp 6s linear forwards; }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(0.5); opacity: 0.9; } 80% { opacity: 0.4; } 100% { transform: translateY(-110vh) scale(1.2); opacity: 0; } }
+    .scene { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    .hint { font-size: 0.85rem; color: #c0392b; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .envelope { position: relative; width: 300px; height: 190px; cursor: pointer; transition: transform 0.2s; }
+    @media(min-width:500px){.envelope{width:420px;height:265px;}}
+    .envelope:hover{transform:scale(1.03);}.envelope:active{transform:scale(0.97);}
+    .env-body{position:absolute;inset:0;background:#d14d44;border-radius:6px;}
+    .env-body::after{content:'';position:absolute;inset:0;border-radius:6px;background-image:conic-gradient(transparent 60deg,#c24e46 60deg 120deg,#e15349 120deg 240deg,#c24e46 240deg 300deg,transparent 300deg);}
+    .env-flap{position:absolute;top:0;left:0;right:0;height:50%;background:#d14d44;clip-path:polygon(0% 0%,50% 72%,100% 0%);z-index:2;transition:transform 0.5s ease;transform-origin:top center;}
+    .envelope.open .env-flap{transform:rotateX(180deg);}
+    .env-address{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;gap:0.25rem;pointer-events:none;}
+    .env-address p{font-size:0.85rem;}@media(min-width:500px){.env-address p{font-size:1.05rem;}}
+    .env-address .lbl{font-weight:400;opacity:0.85;}.env-address .nm{font-weight:700;}
+    .env-stamp{position:absolute;top:10px;right:10px;width:38px;height:48px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:4;box-shadow:0 0 0 3px #d14d44,0 0 0 5px #fff;}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;justify-content:center;align-items:center;padding:1.5rem;animation:fadeIn 0.3s ease;}
+    .overlay.active{display:flex;}@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .carta{background:#fff;border-radius:16px;max-width:400px;width:100%;padding:2.2rem 1.8rem 1.8rem;text-align:center;position:relative;animation:popIn 0.45s cubic-bezier(0.34,1.56,0.64,1);max-height:88vh;overflow-y:auto;}
+    @keyframes popIn{from{transform:scale(0.4) translateY(60px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+    .carta::before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#e84393,#e05050,#e84393);border-radius:16px 16px 0 0;}
+    .close-btn{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#c0392b;line-height:1;}
+    .close-btn:hover{color:#e05050;transform:scale(1.2);}
+    .hearts-top{font-size:1.2rem;letter-spacing:6px;color:#e05050;margin:0.3rem 0 1.2rem;}
+    .remitente{background:#fff0f0;border:1.5px dashed #e05050;border-radius:10px;padding:0.6rem 1.2rem;display:inline-block;margin-bottom:1.2rem;font-size:0.85rem;color:#c0392b;line-height:1.9;}
+    .remitente strong{color:#a93226;}hr{border:none;border-top:1px dashed #f9b8b8;margin:1rem 0;}
+    .foto{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid #f9b8b8;display:block;margin:0 auto 1rem;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+    .foto:hover{transform:scale(1.08);box-shadow:0 0 15px rgba(224,80,80,0.4);}
+    .foto.wide{width:130px;height:92px;border-radius:10px;margin-top:1rem;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+    .foto.wide:hover{transform:scale(1.08);box-shadow:0 0 15px rgba(224,80,80,0.4);}
+    .poema{color:#c0392b;font-size:0.95rem;line-height:1.85;font-weight:600;}
+    .grito{font-family:'Dancing Script',cursive;font-size:1.7rem;color:#e05050;display:block;margin-top:0.5rem;}
+    .hearts-bot{font-size:1.1rem;letter-spacing:5px;color:#e05050;margin-top:1rem;}
+    .firma{font-size:0.78rem;color:#bbb;margin-top:0.5rem;}
+    .text-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;justify-content:center;align-items:center;padding:1.5rem;animation:fadeIn 0.3s ease;}
+    .text-overlay.active{display:flex;}
+    .text-card{background:#fff;border-radius:16px;max-width:450px;width:100%;padding:2rem 1.5rem 1.5rem;text-align:center;position:relative;animation:popIn 0.45s cubic-bezier(0.34,1.56,0.64,1);max-height:85vh;overflow-y:auto;color:#c0392b;font-size:0.9rem;line-height:1.8;}
+    .text-card .close-text-btn{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#c0392b;line-height:1;}
+    .text-card .bold-intro{font-weight:700;color:#a93226;}
+    .text-card .miracle-text{font-family:'Dancing Script',cursive;font-size:2rem;color:#e05050;margin-top:0.5rem;}
+  </style>
+</head>
+<body>
+<div id="hearts-container"></div>
+<audio id="audio-love" src="https://github.com/codeninja543/codeninja5433/raw/refs/heads/main/Reik%20-%20Creo%20En%20Ti%20(LetraLyrics).mp3" loop hidden></audio>
+<div class="scene">
+  <p class="hint">♥ Нажми на конверт, чтобы открыть ♥</p>
+  <div class="envelope" id="envelope" onclick="abrirSobre()">
+    <div class="env-body"><div class="env-flap"></div><div class="env-address"><div class="env-stamp">❤️</div><p><span class="lbl">Кому: </span><span class="nm">Моей девочке💖</span></p><p><span class="lbl">От: </span><span class="nm">От муженька❤️</span></p></div></div>
+  </div>
+</div>
+<div class="overlay" id="overlay" onclick="cerrarSiAfuera(event)">
+  <div class="carta" id="carta">
+    <button class="close-btn" onclick="cerrarCarta()">✕</button><div class="hearts-top">♥ ♥ ♥</div><div class="remitente"><p><strong>Кому:</strong> Моей девочке💖</p><p><strong>От:</strong> От муженька❤️</p></div><hr>
+    <img class="foto" src="https://img.freepik.com/vector-premium/pulgar-dedos-imprimir-marca-huella-dactilar-amor-corazon_53500-1839.jpg" alt="любовь" onclick="abrirTexto()" onerror="this.style.display='none'">
+    <p class="poema">Ты оправдываешь моё существование:<br>если я не знаю тебя — я не жил;<br>если умру, не узнав тебя, — не умру,<br>потому что не жил.<span class="grito">Я тебя очень люблю!</span></p>
+    <img class="foto wide" src="https://img.freepik.com/fotos-premium/imagen-flores-amarillas-palabras-sol-citadas-ella_1191871-60686.jpg" alt="цветы" onclick="abrirMilagro()" onerror="this.style.display='none'">
+    <div class="hearts-bot">♥ ♥ ♥ ♥ ♥</div><p class="firma">— Со всей любовью мира —</p>
+  </div>
+</div>
+<div class="text-overlay" id="textOverlay" onclick="cerrarTextoAfuera(event)">
+  <div class="text-card" id="textCard">
+    <button class="close-text-btn" onclick="cerrarTexto()">✕</button>
+    <p class="bold-intro">Утречкаааа, моя самая ЛЮБИМАЯ ДЕВОЧКАА, если это сообщение отправилось, значит я крепко сплю, это для тебя, чтоб у тебя появилось хоть немного настроение. Я безумно сильно люблююю тебяяяя.❤️❤️❤️❤️❤️🥺</p><br>
+    <p>Я надеюсь, что ты сейчас проснулась с хорошим настроением и с той самой красивой улыбкой, с которой ты вчера уснула. знаешь, я до сих пор не могу перестать улыбаться, когда вспоминаю этот момент, ты такая сонная, глазки уже еле открываются, силы тебя покидают, ты пытаешься ещё держаться, а потом просто тихонько засыпаешь, и в этот момент ты была такой невероятно красивой, такой родной, такой настоящей, что мне просто хотелось смотреть на тебя и запомнить этот момент навсегда, мне так нравится видеть тебя именно такой, не только когда ты смеёшься или когда у тебя всё хорошо, а именно настоящую тебя, когда ты уставшая, когда твои глазки закрываются, когда ты просто спокойно отдыхаешь, потому что в такие моменты я понимаю, насколько сильно я люблю свою девочку, мне хочется всегда быть тем человеком, рядом с которым ты можешь расслабиться, забыть обо всех проблемах и просто чувствовать себя счастливой, и, иногда думаю о том, насколько же удивительно всё получилось, когда-то мы были просто двумя людьми, которые случайно встретились, а сейчас ты стала для меня самым родным человеком, до сих пор благодарен за тот момент, когда наши пути пересеклись, спасибо тебе за всё, что ты мне подарила, спасибо за твои слова, за твою заботу, за твою любовь, за каждую улыбку, за каждый момент, который мы прожили вместе, ты даже не представляешь, насколько сильно ты изменила мою жизнь, рядом с тобой я стал другим человеком, мне хочется становиться лучше, хочется стараться, хочется строить будущее и делать всё, чтобы моя девочка была счастлива, потому что твоя улыбка для меня — это что-то невероятное. когда ты счастливая, я сам становлюсь счастливее.</p><br>
+    <p>Моя любимая, я хочу, чтобы ты всегда помнила одну вещь: ты у меня самая родная, моя девочка, моя жёнушка, моё счастье, мне не нужен кто-то другой, потому что моё сердце уже выбрало тебя, я хочу проходить с тобой всё — радостные моменты, сложные дни, смешные ситуации, обычные вечера, всё то, из чего состоит настоящая жизнь, мне хочется однажды просыпаться рядом с тобой, видеть вот эту сонную улыбку уже не через экран, а прямо перед собой, хочется обнять тебя, тихонько сказать «доброе утро, моя любовь», поцеловать тебя в лобик и просто быть счастливым от того, что ты рядом. я очень жду этих моментов, и знаешь, я правда счастлив, что именно ты моя, что именно с тобой я могу быть таким, какой я есть. спасибо тебе за то, что ты открыла мне своё сердце, спасибо за то, что веришь в меня, поддерживаешь меня и любишь меня таким, какой я есть, пусть сегодня у моей девочки будет самый прекрасный день, пусть у тебя будет много улыбок, хорошее настроение и как можно меньше переживаний, пожалуйста, береги себя, отдыхай, когда устанешь, и помни, что есть человек, который каждый день думает о тебе и любит тебя всем своим сердцем, доброе утро, моё счастье, я очень сильно люблю тебя, люблю больше, чем могу объяснить словами, ты моя самая любимая девочка, моя радость, моя душа и мой самый дорогой человек, спасибо Аллаху за нашу встречу, спасибо тебе за нас. я безумно счастлив, что мы вместе❤️🥺</p>
+  </div>
+</div>
+<div class="text-overlay" id="miracleOverlay" onclick="cerrarMilagroAfuera(event)">
+  <div class="text-card" id="miracleCard">
+    <button class="close-text-btn" onclick="cerrarMilagro()">✕</button>
+    <p class="miracle-text">Вместе навсегда ꝏ</p>
+    <p class="miracle-text" style="font-size:1.5rem;">Подари мне наше чудо💕🕊️</p>
+    <div class="hearts-bot">♥ ♥ ♥ ♥ ♥</div>
+  </div>
+</div>
+<script>
+function abrirSobre(){document.getElementById('envelope').classList.add('open');setTimeout(()=>{document.getElementById('overlay').classList.add('active');},450);const a=document.getElementById('audio-love');if(a.paused)a.play().catch(()=>{});}
+function cerrarCarta(){document.getElementById('overlay').classList.remove('active');setTimeout(()=>{document.getElementById('envelope').classList.remove('open');},200);}
+function cerrarSiAfuera(e){if(e.target===document.getElementById('overlay'))cerrarCarta();}
+function abrirTexto(){document.getElementById('textOverlay').classList.add('active');}
+function cerrarTexto(){document.getElementById('textOverlay').classList.remove('active');}
+function cerrarTextoAfuera(e){if(e.target===document.getElementById('textOverlay'))cerrarTexto();}
+function abrirMilagro(){document.getElementById('miracleOverlay').classList.add('active');}
+function cerrarMilagro(){document.getElementById('miracleOverlay').classList.remove('active');}
+function cerrarMilagroAfuera(e){if(e.target===document.getElementById('miracleOverlay'))cerrarMilagro();}
+const emojis=['❤️','🩷','💕','💗','💓','💖'];
+function crearCorazon(){const c=document.getElementById('hearts-container');const h=document.createElement('div');h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];h.style.left=Math.random()*100+'vw';h.style.top='105vh';h.style.fontSize=(14+Math.random()*16)+'px';h.style.animationDuration=(5+Math.random()*4)+'s';c.appendChild(h);setTimeout(()=>h.remove(),9500);}
+setInterval(crearCorazon,700);for(let i=0;i<10;i++)setTimeout(crearCorazon,i*300);
+</script>
+</body>
+</html>
